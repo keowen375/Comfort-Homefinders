@@ -68,3 +68,32 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Local backend (Django)
+
+This repository includes a small Django backend under `backend/` used for local development and to host a simple mock API.
+
+Quick steps (PowerShell):
+
+1. Create & activate a virtualenv (from project root):
+
+```powershell
+python -m venv .venv
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process -Force
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+2. Run migrations and start server:
+
+```powershell
+python manage.py migrate
+python manage.py runserver
+```
+
+3. API notes:
+
+- `POST /api/chat/` accepts JSON `{ "q": "your message" }` and returns `{'input': q, 'reply': '(mock) ...'}` for local testing.
+- The React dev server proxies `/api` to `http://127.0.0.1:8000` in development (see `package.json`).
+
+For production, replace the mock chat endpoint with a proper AI integration, lock down CORS and `ALLOWED_HOSTS`, and use a production-ready WSGI/ASGI server.

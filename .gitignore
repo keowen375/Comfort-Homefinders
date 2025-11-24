@@ -21,3 +21,11 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Python / Django
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+backend/__pycache__/
